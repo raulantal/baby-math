@@ -1,0 +1,6 @@
+{
+  // Găzduirea pe Cloudflare: doar fișierele din docs, fără cod pe server.
+  "name": "baby-math",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./docs" }
+}
