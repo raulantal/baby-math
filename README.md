@@ -6,4 +6,4 @@ Site static, română (`docs/`) și engleză (`docs/en/`). Se găzduiește direc
 - **Texte:** în `build.py`, scrise `t('română', 'English')`. După o schimbare rulează `python3 build.py`.
 - **Imagini:** capturi din aplicație, cu un bebeluș inventat.
 - Cheia de semnare a aplicației nu are ce căuta aici.
-- **Versiunea de test:** `VERSION`, `SIZE` și `SHA` din `build.py`. APK-ul stă în `docs/apk`; la o versiune nouă, șterge-l pe cel vechi.
+- **Versiunea de test:** `VERSION`, `SIZE` și `SHA` din `build.py`. APK-ul stă în `apk`, în afara site-ului, și se descarcă direct din GitHub; la o versiune nouă, șterge-l pe cel vechi.
