@@ -2,13 +2,16 @@
 Textele sunt scrise t('română', 'English'), ca în aplicație. Linkul din magazin se pune în docs/site.js."""
 import math, os
 L = 'ro'
+VERSION, SIZE = '0.4.0', '82 MB'
+SHA = '270df39f9c9977c2fb966fde8514e768d067adffe0f6ea162a7aa311128d2b7d'
 def t(ro, en): return ro if L == 'ro' else en
-PAGES = [('index', 'index'), ('functii', 'features'), ('fara-aplicatie', 'without-the-app'), ('confidentialitate', 'privacy'), ('contact', 'contact')]
+PAGES = [('index', 'index'), ('functii', 'features'), ('fara-aplicatie', 'without-the-app'), ('confidentialitate', 'privacy'), ('contact', 'contact'), ('descarca', 'download')]
 def url(i): return PAGES[i][L == 'en'] + '.html'
 def root(): return '' if L == 'ro' else '../'
 def phone(k, alt): return f'<figure class="phone"><img src="{root()}img/{L}-{k}.webp" width="624" height="1350" alt="{alt}" loading="lazy"></figure>'
 def ticks(*a): return '<ul class="ticks">' + ''.join(f'<li>{x}</li>' for x in a) + '</ul>'
 def store(): return f'<a class="store" data-live="{t("Descarcă din Google Play", "Get it on Google Play")}">{t("În curând în Google Play", "Coming soon to Google Play")}</a>'
+def test(): return f'<a class="btn fill" href="{url(5)}">{t("Încearcă versiunea de test", "Try the test version")}</a>'
 def split(cls, h, lead, items, pics, flip=False, id='', crop=True):
     return f'''<section class="band {cls} {'crop' if crop else ''}" id="{id}"><div class="in split {'flip' if flip else ''}"><div class="stack"><h2>{h}</h2><p class="lead">{lead}</p>{ticks(*items)}</div><div class="pics">{''.join(phone(*p) for p in pics)}</div></div></section>'''
 
@@ -38,7 +41,7 @@ def home():
     ]
     faq = [
         (t('Cât costă?', 'What does it cost?'), t('Baby Math este gratuită și nu are reclame.', 'Baby Math is free and has no ads.')),
-        (t('Pe ce telefoane merge?', 'Which phones does it work on?'), t('Deocamdată pe Android. Linkul din Google Play apare aici la lansare.', 'Android for now. The Google Play link will appear here at launch.')),
+        (t('Pe ce telefoane merge?', 'Which phones does it work on?'), t('Deocamdată pe Android 7 sau mai nou. Poți instala versiunea de test de pe acest site, iar linkul din Google Play apare aici la lansare.', 'Android 7 or newer for now. You can install the test version from this site, and the Google Play link will appear here at launch.')),
         (t('Îmi trebuie cont sau internet?', 'Do I need an account or internet?'), t('Nu. Poți folosi aplicația fără cont și fără internet. Contul Google este opțional și servește doar la copia de siguranță.', 'No. The app works without an account and without internet. A Google account is optional and only used for the backup copy.')),
         (t('O pot folosi doi părinți, pe două telefoane?', 'Can two parents use it on two phones?'), t('Încă nu în același timp. Datele nu se sincronizează între telefoane. Poți muta tot istoricul pe alt telefon din copia de siguranță.', 'Not at the same time yet. Data does not sync between phones. You can move the whole history to another phone from the backup copy.')),
         (t('Merge și pentru un copil născut prematur?', 'Does it work for a baby born preterm?'), t('Da. Notezi săptămâna nașterii, iar sugestiile pornesc abia după ce completezi pauza maximă dintre mese, stabilită cu medicul.', 'Yes. You note the week of birth, and suggestions start only after you enter the longest gap between feeds, agreed with your doctor.')),
@@ -52,7 +55,8 @@ def home():
     return f'''<section class="band navy hero"><div class="in"><div class="stack">
 <h1>{t('Toată ziua bebelușului, <span style="white-space:nowrap">într-un</span> singur loc', "Your baby's whole day, in one place")}</h1>
 <p class="lead soft">{t('Baby Math ține minte mesele, somnul, scutecele, vaccinurile și controalele, ca tu să nu fii nevoită. Este gratuită, fără reclame, iar datele rămân la tine.', 'Baby Math remembers the feeds, sleep, nappies, vaccines and check-ups, so you do not have to. It is free, has no ads, and the data stays with you.')}</p>
-<div class="btns">{store()}<a class="btn fill" href="{url(1)}">{t('Vezi ce face', 'See what it does')}</a></div>
+<div class="btns">{test()}{store()}</div>
+<a href="{url(1)}">{t('Vezi tot ce face', 'See everything it does')}</a>
 <p class="soft">{t('Pe cadran: o zi de exemplu, cu <b style="color:#a9b5f2">somnul</b>, <b style="color:#f0a04b">mesele</b> și <b style="color:#6fd0c5">scutecele ude</b>.', 'On the dial: a sample day of <b style="color:#a9b5f2">sleep</b>, <b style="color:#f0a04b">feeds</b> and <b style="color:#6fd0c5">wet nappies</b>.')}</p>
 </div><div class="dial">{dial()}{phone('home', t('Ecranul principal: cât doarme, mesele de azi și ce urmează', "Home screen: time asleep, today's feeds and what comes next")).replace(' loading="lazy"', '')}</div></div></section>
 <section class="band"><div class="in"><h2>{t('Întrebările la care răspunde dintr-o privire', 'The questions it answers at a glance')}</h2><div class="qs">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in qs)}</div></div></section>
@@ -141,19 +145,34 @@ def contact():
 <button class="btn">{t('Trimite', 'Send')}</button><p id="status" role="status"></p></form>
 <div class="stack"><h2>{t('Înainte să scrii', 'Before you write')}</h2><p>{t('Nu trimite date medicale ale copilului. Nu putem da sfaturi medicale.', "Please do not send your baby's medical data. We cannot give medical advice.")}</p><p>{t('Pentru o urgență sună la 112, iar pentru întrebări despre sănătate sună medicul.', 'In an emergency call 112, and for health questions call your doctor.')}</p><p>{t('Mesajul ajunge la noi prin serviciul Web3Forms.', 'Your message reaches us through the Web3Forms service.')} <a href="{url(3)}">{t('Vezi pagina de confidențialitate', 'See the privacy page')}</a></p></div></div></section>'''
 
+def download():
+    steps = [
+        (t('Descarcă fișierul pe telefon', 'Download the file on your phone'), t('Deschide pagina aceasta pe telefonul cu Android și apasă butonul de descărcare. Merge mai repede pe Wi-Fi.', 'Open this page on your Android phone and tap the download button. Wi-Fi is quicker.')),
+        (t('Deschide-l', 'Open it'), t('Îl găsești în notificări sau în folderul Descărcări.', 'It is in your notifications or in the Downloads folder.')),
+        (t('Permite instalarea', 'Allow the install'), t('Telefonul te trimite în setări, pentru că aplicația nu vine din Google Play. Permite instalarea din browserul tău, apoi întoarce-te.', 'The phone sends you to settings because the app does not come from Google Play. Allow installs from your browser, then go back.')),
+        (t('Dacă apare un avertisment', 'If a warning appears'), t('Play Protect poate spune că nu cunoaște aplicația. Continuă numai dacă ai descărcat-o de pe această pagină.', 'Play Protect may say it does not know the app. Continue only if you downloaded it from this page.')),
+        (t('Alege „Continuă fără cont”', 'Choose “Continue without an account”'), t('Copia automată în Google Drive este deocamdată doar pentru testerii invitați. Poți salva o copie într-un fișier din Setări, „Copie și restaurare”.', 'The automatic Google Drive copy is only for invited testers for now. You can save a copy to a file from Settings, “Backup and restore”.')),
+        (t('Oprește permisiunea din nou', 'Turn the permission off again'), t('După instalare, retrage browserului dreptul de a instala aplicații.', 'Once installed, take back the browser’s right to install apps.')),
+    ]
+    return f'''<section class="band navy"><div class="in stack"><h1>{t('Încearcă Baby Math înainte de lansare', 'Try Baby Math before launch')}</h1><p class="lead soft">{t('Este o versiune de test, gratuită, pentru telefoane cu Android 7 sau mai nou.', 'This is a free test version for phones with Android 7 or newer.')}</p><div class="btns"><a class="btn fill" href="{root()}apk/BabyMath-{VERSION}.apk" download>{t('Descarcă pentru Android', 'Download for Android')}</a>{store()}</div><p class="soft">{t('Versiunea', 'Version')} {VERSION}, {SIZE}</p></div></section>
+<section class="band med"><div class="in stack"><h2>{t('Citește înainte să o folosești', 'Read this before you use it')}</h2><p class="lead">{t('Pragurile medicale și lista de controale nu au fost încă validate de un pediatru. Nu lua decizii medicale după aplicație: dacă ceva te îngrijorează, sună medicul, chiar dacă aplicația nu te avertizează.', 'The medical limits and the check-up list have not been reviewed by a paediatrician yet. Do not make medical decisions based on the app: if something worries you, call the doctor, even if the app shows no alert.')}</p><p>{t('Fiind o versiune de test, pot apărea greșeli. Păstrează și carnetul de sănătate al copilului.', "As a test version, it may have faults. Keep your baby's health booklet too.")}</p></div></section>
+<section class="band"><div class="in"><h2>{t('Cum o instalezi', 'How to install it')}</h2><ol class="steps" style="padding:0;list-style:none">{''.join(f'<li><h3>{i}. {a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(steps, 1))}</ol></div></section>
+<section class="band dia"><div class="in split" style="align-items:start"><div class="stack"><h2>{t('Actualizări', 'Updates')}</h2><p>{t('Versiunile noi nu se instalează singure. Revino aici, descarcă fișierul nou și instalează-l peste cel vechi. Nu dezinstala aplicația, pentru că asta șterge datele de pe telefon.', 'New versions do not install by themselves. Come back here, download the new file and install it over the old one. Do not uninstall the app, because that deletes the data on the phone.')}</p></div><div class="stack"><h2>{t('Ceva nu merge?', 'Something not working?')}</h2><p>{t('Spune-ne ce telefon ai și ce s-a întâmplat.', 'Tell us which phone you have and what happened.')} <a href="{url(4)}">{t('Scrie-ne', 'Write to us')}</a></p><p class="soft" style="font-size:15px;overflow-wrap:anywhere">{t('Pentru verificare, SHA-256 al fișierului', 'To verify the file, its SHA-256')}: {SHA}</p></div></div></section>'''
+
 T = lambda: [
     (t('Baby Math: jurnal pentru nou-născuți', 'Baby Math: newborn tracker'), t('Aplicație gratuită pentru mese, somn, scutece, vaccinuri și controale. În română și engleză, fără reclame.', 'A free app for feeds, sleep, nappies, vaccines and check-ups. In Romanian and English, with no ads.'), home),
     (t('Ce face Baby Math', 'What Baby Math does'), t('Toate funcțiile Baby Math, cu imagini din aplicație.', 'Every Baby Math feature, with screenshots.'), features),
     (t('Fără aplicație', 'Without the app'), t('Problemele părinților care urmăresc un nou-născut din memorie sau pe hârtie.', 'The problems parents have when tracking a newborn from memory or on paper.'), without),
     (t('Confidențialitate Baby Math', 'Baby Math privacy'), t('Ce date folosește Baby Math, unde stau și cum le ștergi.', 'What data Baby Math uses, where it is kept and how to delete it.'), privacy),
-    (t('Contact Baby Math', 'Contact Baby Math'), t('Trimite un mesaj despre Baby Math.', 'Write to Baby Math.'), contact)]
+    (t('Contact Baby Math', 'Contact Baby Math'), t('Trimite un mesaj despre Baby Math.', 'Write to Baby Math.'), contact),
+    (t('Descarcă Baby Math', 'Download Baby Math'), t('Versiunea de test Baby Math pentru Android și pașii de instalare.', 'The Baby Math test version for Android and how to install it.'), download)]
 
 for L in ('ro', 'en'):
     for i, (title, desc, body) in enumerate(T()):
-        r = root(); names = [t('Acasă', 'Home'), t('Ce face', 'What it does'), t('Fără aplicație', 'Without the app'), t('Confidențialitate', 'Privacy'), 'Contact']
+        r = root(); names = [t('Acasă', 'Home'), t('Ce face', 'What it does'), t('Fără aplicație', 'Without the app'), t('Confidențialitate', 'Privacy'), 'Contact', t('Descarcă', 'Download')]
         links = ''.join(f'<a href="{url(k)}"{" aria-current=page" if k == i else ""}>{n}</a>' for k, n in enumerate(names))
         other = (f'en/{PAGES[i][1]}.html', 'English', 'en') if L == 'ro' else (f'../{PAGES[i][0]}.html', 'Română', 'ro')
-        cta = '' if i >= 3 else f'<section class="band navy"><div class="in stack"><h2>{t("Mai puține lucruri de ținut minte", "Fewer things to remember")}</h2><p class="lead soft">{t("Baby Math este gratuită și se pregătește de lansarea în Google Play.", "Baby Math is free and getting ready for its Google Play launch.")}</p><div class="btns">{store()}</div></div></section>'
+        cta = '' if i >= 3 else f'<section class="band navy"><div class="in stack"><h2>{t("Mai puține lucruri de ținut minte", "Fewer things to remember")}</h2><p class="lead soft">{t("Baby Math este gratuită și se pregătește de lansarea în Google Play.", "Baby Math is free and getting ready for its Google Play launch.")}</p><div class="btns">{test()}{store()}</div></div></section>'
         html = f'''<!DOCTYPE html>
 <html lang="{L}"><head><meta charset="utf-8"><title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta name="theme-color" content="#1d2b53"><link rel="icon" href="{r}img/icon.png"><link rel="stylesheet" href="{r}style.css"></head><body>
 <header><div class="in"><a class="logo" href="{url(0)}"><img src="{r}img/icon.png" alt="">Baby Math</a><nav aria-label="{t('Meniu', 'Menu')}">{links}</nav><a class="lang" href="{other[0]}" lang="{other[2]}" hreflang="{other[2]}">{other[1]}</a></div></header>
