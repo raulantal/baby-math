@@ -1,6 +1,6 @@
 // De completat la lansare. Fill in at launch.
 const STORE_URL = '';      // linkul din Google Play, ex. https://play.google.com/store/apps/details?id=ro.babymath.app
-const FORM_KEY = '';       // cheia de la web3forms.com pentru formularul de contact
+const FORM_KEY = '8c147176-4c6e-427b-97fa-2291912aa4d2'; // cheia de la web3forms.com pentru formularul de contact
 
 for (const a of document.querySelectorAll('.store')) {
   if (!STORE_URL) continue;
